@@ -97,30 +97,141 @@ counters.forEach(counter => {
 
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', function(e){
+if(contactForm) {
+  contactForm.addEventListener('submit', function(e){
 
-  e.preventDefault();
+    e.preventDefault();
 
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-  if(name.length < 3){
-    alert('Please enter a valid name.');
-    return;
+    if(name.length < 3){
+      alert('Please enter a valid name.');
+      return;
+    }
+
+    if(!email.includes('@')){
+      alert('Please enter a valid email.');
+      return;
+    }
+
+    if(message.length < 10){
+      alert('Message is too short.');
+      return;
+    }
+
+    alert('Message sent successfully!');
+    contactForm.reset();
+
+  });
+}
+
+// AUTHENTICATION - LOGIN & REGISTER
+
+// Register Form Handler
+const registerForms = document.querySelectorAll('form');
+registerForms.forEach(form => {
+  if(form.closest('.card') && form.querySelector('input[type="text"]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const inputs = form.querySelectorAll('input');
+      const name = inputs[0].value.trim();
+      const email = inputs[1].value.trim();
+      const password = inputs[2].value.trim();
+
+      if(!name || !email || !password) {
+        alert('All fields required');
+        return;
+      }
+
+      if(password.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+        
+        if(data.success) {
+          alert(data.message);
+          form.reset();
+          // Redirect to login section
+          document.querySelector('a[href="#login"]').click();
+        } else {
+          alert(data.message || 'Registration failed');
+        }
+      } catch(error) {
+        console.error('Register error:', error);
+        alert('Registration error. Please try again.');
+      }
+    });
   }
+});
 
-  if(!email.includes('@')){
-    alert('Please enter a valid email.');
-    return;
+// Login Form Handler
+registerForms.forEach(form => {
+  const inputs = form.querySelectorAll('input');
+  if(inputs.length === 2 && inputs[0].type === 'email') {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = inputs[0].value.trim();
+      const password = inputs[1].value.trim();
+
+      if(!email || !password) {
+        alert('Email and password required');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+        
+        if(data.success) {
+          alert(data.message);
+          form.reset();
+          localStorage.setItem('user', JSON.stringify(data.user));
+          // Redirect to courses
+          document.querySelector('a[href="#courses"]').click();
+        } else {
+          alert(data.message || 'Login failed');
+        }
+      } catch(error) {
+        console.error('Login error:', error);
+        alert('Login error. Please try again.');
+      }
+    });
   }
+});
 
-  if(message.length < 10){
-    alert('Message is too short.');
-    return;
+// Check authentication status on page load
+window.addEventListener('load', async () => {
+  try {
+    const response = await fetch('/api/auth/check');
+    const data = await response.json();
+    
+    if(data.authenticated) {
+      localStorage.setItem('user', JSON.stringify({ email: data.email }));
+      console.log('User authenticated:', data.email);
+    }
+  } catch(error) {
+    console.error('Auth check error:', error);
   }
-
-  alert('Message sent successfully!');
-  contactForm.reset();
-
 });
