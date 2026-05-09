@@ -1,3 +1,33 @@
+// CHECK AUTHENTICATION ON PAGE LOAD
+
+window.addEventListener('load', () => {
+  const user = localStorage.getItem('vendor_user');
+  
+  if(!user) {
+    // User not logged in, redirect to login page
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // User is logged in, show welcome message
+  const userData = JSON.parse(user);
+  console.log('Welcome:', userData.name);
+});
+
+// LOGOUT FUNCTIONALITY
+
+const logoutBtn = document.getElementById('logoutBtn');
+if(logoutBtn) {
+  logoutBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    if(confirm('Are you sure you want to logout?')) {
+      localStorage.removeItem('vendor_user');
+      window.location.href = 'login.html';
+    }
+  });
+}
+
 // MOBILE MENU
 
 const hamburger = document.querySelector('.hamburger');
@@ -126,112 +156,3 @@ if(contactForm) {
 
   });
 }
-
-// AUTHENTICATION - LOGIN & REGISTER
-
-// Register Form Handler
-const registerForms = document.querySelectorAll('form');
-registerForms.forEach(form => {
-  if(form.closest('.card') && form.querySelector('input[type="text"]')) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const inputs = form.querySelectorAll('input');
-      const name = inputs[0].value.trim();
-      const email = inputs[1].value.trim();
-      const password = inputs[2].value.trim();
-
-      if(!name || !email || !password) {
-        alert('All fields required');
-        return;
-      }
-
-      if(password.length < 6) {
-        alert('Password must be at least 6 characters');
-        return;
-      }
-
-      try {
-        const response = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ name, email, password })
-        });
-
-        const data = await response.json();
-        
-        if(data.success) {
-          alert(data.message);
-          form.reset();
-          // Redirect to login section
-          document.querySelector('a[href="#login"]').click();
-        } else {
-          alert(data.message || 'Registration failed');
-        }
-      } catch(error) {
-        console.error('Register error:', error);
-        alert('Registration error. Please try again.');
-      }
-    });
-  }
-});
-
-// Login Form Handler
-registerForms.forEach(form => {
-  const inputs = form.querySelectorAll('input');
-  if(inputs.length === 2 && inputs[0].type === 'email') {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const email = inputs[0].value.trim();
-      const password = inputs[1].value.trim();
-
-      if(!email || !password) {
-        alert('Email and password required');
-        return;
-      }
-
-      try {
-        const response = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ email, password })
-        });
-
-        const data = await response.json();
-        
-        if(data.success) {
-          alert(data.message);
-          form.reset();
-          localStorage.setItem('user', JSON.stringify(data.user));
-          // Redirect to courses
-          document.querySelector('a[href="#courses"]').click();
-        } else {
-          alert(data.message || 'Login failed');
-        }
-      } catch(error) {
-        console.error('Login error:', error);
-        alert('Login error. Please try again.');
-      }
-    });
-  }
-});
-
-// Check authentication status on page load
-window.addEventListener('load', async () => {
-  try {
-    const response = await fetch('/api/auth/check');
-    const data = await response.json();
-    
-    if(data.authenticated) {
-      localStorage.setItem('user', JSON.stringify({ email: data.email }));
-      console.log('User authenticated:', data.email);
-    }
-  } catch(error) {
-    console.error('Auth check error:', error);
-  }
-});

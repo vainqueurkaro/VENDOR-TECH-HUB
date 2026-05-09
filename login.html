@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - VENDOR TECH | HUB</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg:#0b0b1a;
+      --card:#1a1a2e;
+      --primary:#00d9ff;
+      --accent:#ff00aa;
+      --text:#f4f4f4;
+      --muted:#a0a0b8;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 0 20px rgba(0,217,255,0.15);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Share Tech Mono', monospace;
+      line-height:1.7;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    h1,h2,h3{
+      font-family:'Orbitron', sans-serif;
+      letter-spacing:1px;
+    }
+
+    .auth-container{
+      max-width:500px;
+      width:100%;
+      padding:20px;
+    }
+
+    .auth-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:40px;
+      color:var(--primary);
+      font-size:1.5rem;
+      font-weight:700;
+      text-shadow:0 0 12px var(--primary);
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:30px;
+      border-radius:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h3{
+      margin-bottom:25px;
+      color:var(--primary);
+      font-size:1.3rem;
+    }
+
+    form{
+      display:grid;
+      gap:15px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      background:transparent;
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:8px;
+      font-family:inherit;
+      transition:0.3s;
+    }
+
+    input:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 10px rgba(0,217,255,0.3);
+    }
+
+    .btn{
+      padding:12px 24px;
+      background:var(--primary);
+      color:#000;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      font-family:inherit;
+      font-size:1rem;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 0 20px var(--primary);
+    }
+
+    .message{
+      padding:12px;
+      border-radius:8px;
+      margin-bottom:15px;
+      text-align:center;
+      display:none;
+    }
+
+    .message.success{
+      background:rgba(0,217,255,0.2);
+      border:1px solid var(--primary);
+      color:var(--primary);
+      display:block;
+    }
+
+    .message.error{
+      background:rgba(255,0,170,0.2);
+      border:1px solid var(--accent);
+      color:var(--accent);
+      display:block;
+    }
+
+    .toggle-form{
+      text-align:center;
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    .toggle-form a{
+      color:var(--primary);
+      cursor:pointer;
+      text-decoration:underline;
+    }
+
+    .toggle-form a:hover{
+      color:var(--accent);
+    }
+
+    @media(max-width:768px){
+      .auth-wrapper{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-container">
+    <div class="logo">
+      <i class="fas fa-microchip"></i> VENDOR TECH | HUB
+    </div>
+
+    <div class="auth-wrapper">
+
+      <!-- LOGIN FORM -->
+      <div class="card" id="loginCard">
+        <h3>Login</h3>
+
+        <div class="message" id="loginMessage"></div>
+
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email Address" required>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button type="submit" class="btn">Login</button>
+        </form>
+
+        <div class="toggle-form">
+          Don't have account? <a onclick="toggleForms()">Register</a>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="card" id="registerCard" style="display:none;">
+        <h3>Create Account</h3>
+
+        <div class="message" id="registerMessage"></div>
+
+        <form id="registerForm">
+          <input type="text" id="registerName" placeholder="Full Name" required>
+          <input type="email" id="registerEmail" placeholder="Email Address" required>
+          <input type="password" id="registerPassword" placeholder="Password (min 6 chars)" required>
+          <button type="submit" class="btn">Register</button>
+        </form>
+
+        <div class="toggle-form">
+          Already have account? <a onclick="toggleForms()">Login</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Check if already logged in
+    window.addEventListener('load', () => {
+      const user = localStorage.getItem('vendor_user');
+      if(user) {
+        window.location.href = 'index.html';
+      }
+    });
+
+    // Toggle between login and register forms
+    function toggleForms() {
+      document.getElementById('loginCard').style.display = 
+        document.getElementById('loginCard').style.display === 'none' ? 'block' : 'none';
+      
+      document.getElementById('registerCard').style.display = 
+        document.getElementById('registerCard').style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Register Form Handler
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value.trim();
+      const message = document.getElementById('registerMessage');
+
+      // Validation
+      if(name.length < 3) {
+        showMessage(message, 'Name must be at least 3 characters', 'error');
+        return;
+      }
+
+      if(!email.includes('@')) {
+        showMessage(message, 'Please enter a valid email', 'error');
+        return;
+      }
+
+      if(password.length < 6) {
+        showMessage(message, 'Password must be at least 6 characters', 'error');
+        return;
+      }
+
+      // Check if user already exists
+      let users = JSON.parse(localStorage.getItem('vendor_users')) || [];
+      if(users.some(u => u.email === email)) {
+        showMessage(message, 'Email already registered', 'error');
+        return;
+      }
+
+      // Save user
+      users.push({ name, email, password });
+      localStorage.setItem('vendor_users', JSON.stringify(users));
+
+      showMessage(message, 'Registration successful! Please login.', 'success');
+      document.getElementById('registerForm').reset();
+
+      // Switch to login form
+      setTimeout(() => {
+        toggleForms();
+      }, 1500);
+    });
+
+    // Login Form Handler
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const message = document.getElementById('loginMessage');
+
+      // Validation
+      if(!email || !password) {
+        showMessage(message, 'Email and password required', 'error');
+        return;
+      }
+
+      // Check credentials
+      let users = JSON.parse(localStorage.getItem('vendor_users')) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if(!user) {
+        showMessage(message, 'Invalid email or password', 'error');
+        return;
+      }
+
+      // Save login
+      localStorage.setItem('vendor_user', JSON.stringify({ name: user.name, email: user.email }));
+
+      showMessage(message, 'Login successful! Redirecting...', 'success');
+      document.getElementById('loginForm').reset();
+
+      // Redirect to main page
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+
+    // Helper function to show messages
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = `message ${type}`;
+      
+      if(type === 'error') {
+        setTimeout(() => {
+          element.className = 'message';
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
