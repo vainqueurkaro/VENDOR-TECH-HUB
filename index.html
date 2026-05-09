@@ -1,723 +1,1082 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VENDOR TECH | HUB - Embedded & IoT Excellence</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENDOR TECH | HUB</title>
 
-    <style>
-        :root {
-            /* Colors - Neon Night Cyberpunk */
-            --bg-deep: #0b0b1a;
-            --bg-card: #1a1a2e;
-            --primary: #00d9ff; /* Cyan */
-            --accent: #ff00aa;  /* Magenta */
-            --text-main: #e0e0e0;
-            --text-dim: #a0a0a0;
-            --white: #ffffff;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --border-glow: 1px solid rgba(0, 217, 255, 0.3);
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
-        [data-theme="light"] {
-            --bg-deep: #f4f7f6;
-            --bg-card: #ffffff;
-            --text-main: #1a1a2e;
-            --text-dim: #4a4a6a;
-            --border-glow: 1px solid rgba(0, 0, 0, 0.1);
-        }
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+  <style>
+    :root{
+      --bg:#0b0b1a;
+      --card:#1a1a2e;
+      --primary:#00d9ff;
+      --accent:#ff00aa;
+      --text:#f4f4f4;
+      --muted:#a0a0b8;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 0 20px rgba(0,217,255,0.15);
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    body.light-mode{
+      --bg:#f2f5f9;
+      --card:#ffffff;
+      --primary:#007bff;
+      --accent:#ff0077;
+      --text:#101010;
+      --muted:#555;
+      --border:rgba(0,0,0,0.08);
+      --shadow:0 0 20px rgba(0,0,0,0.08);
+    }
 
-        code, .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
 
-        h1, h2, h3 {
-            font-family: 'JetBrains Mono', monospace;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+    html{
+      scroll-behavior:smooth;
+    }
 
-        /* --- UTILITIES --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Share Tech Mono', monospace;
+      line-height:1.7;
+      overflow-x:hidden;
+      transition:0.4s ease;
+    }
 
-        .section-padding {
-            padding: 100px 0;
-        }
+    h1,h2,h3,h4{
+      font-family:'Orbitron', sans-serif;
+      letter-spacing:1px;
+    }
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    img{
+      width:100%;
+      display:block;
+      border-radius:12px;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            border: none;
-            cursor: pointer;
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: bold;
-            transition: var(--transition);
-            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
-        }
+    section{
+      padding:90px 8%;
+    }
 
-        .btn-primary {
-            background: var(--primary);
-            color: var(--bg-deep);
-        }
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
 
-        .btn-primary:hover {
-            box-shadow: 0 0 20px var(--primary);
-            transform: scale(1.05);
-        }
+    /* NAVBAR */
 
-        /* --- NAVIGATION --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(11, 11, 26, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: var(--border-glow);
-            padding: 1rem 0;
-        }
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+      background:rgba(10,10,25,0.85);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
 
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+    }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-        }
+    .logo{
+      color:var(--primary);
+      font-size:1.3rem;
+      font-weight:700;
+      text-shadow:0 0 12px var(--primary);
+    }
 
-        .logo span { color: var(--accent); }
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
+    .nav-links a{
+      color:var(--text);
+      transition:0.3s;
+      position:relative;
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
+    .nav-links a:hover{
+      color:var(--primary);
+    }
 
-        .nav-links a:hover { color: var(--primary); }
+    .nav-icons{
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
 
-        .nav-tools { display: flex; align-items: center; gap: 1.5rem; }
+    .toggle-btn,
+    .hamburger{
+      cursor:pointer;
+      font-size:1.2rem;
+      color:var(--primary);
+    }
 
-        .theme-toggle, .hamburger {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
+    .hamburger{
+      display:none;
+    }
 
-        .hamburger { display: none; }
+    /* HERO */
 
-        /* --- HERO --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            background: radial-gradient(circle at center, #1a1a2e 0%, #0b0b1a 100%);
-            position: relative;
-            overflow: hidden;
-        }
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+      url('https://picsum.photos/1920/1080?technology');
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
 
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
-            opacity: 0.1;
-        }
+    .hero-content{
+      max-width:750px;
+    }
 
-        .hero-content {
-            max-width: 800px;
-            position: relative;
-            z-index: 1;
-        }
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            line-height: 1.1;
-        }
+    .hero h1 span{
+      color:var(--primary);
+    }
 
-        .glitch-text {
-            color: var(--primary);
-            text-shadow: 2px 2px var(--accent);
-        }
+    .hero p{
+      color:var(--muted);
+      margin-bottom:30px;
+      font-size:1.05rem;
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-            margin-bottom: 2rem;
-        }
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:var(--primary);
+      color:#000;
+      border-radius:8px;
+      font-weight:bold;
+      transition:0.3s;
+      border:none;
+      cursor:pointer;
+    }
 
-        /* --- CARDS & SECTIONS --- */
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
+    .btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 0 20px var(--primary);
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
+    .btn-outline{
+      background:transparent;
+      border:2px solid var(--primary);
+      color:var(--primary);
+      margin-left:15px;
+    }
 
-        .card {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 4px;
-            border-left: 4px solid var(--primary);
-            transition: var(--transition);
-            position: relative;
-        }
+    /* SECTION TITLE */
 
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
-        }
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
 
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            border-radius: 2px;
-        }
+    .section-title h2{
+      font-size:2.4rem;
+      margin-bottom:10px;
+      color:var(--primary);
+    }
 
-        /* --- ALTERNATING SECTIONS --- */
-        .split-section {
-            display: flex;
-            align-items: center;
-            gap: 4rem;
-            margin-bottom: 6rem;
-        }
+    .section-title p{
+      color:var(--muted);
+    }
 
-        .split-section:nth-child(even) { flex-direction: row-reverse; }
+    /* CARDS */
 
-        .split-content { flex: 1; }
-        .split-image { flex: 1; }
-        .split-image img { 
-            width: 100%; 
-            border: 1px solid var(--primary);
-            padding: 10px;
-        }
+    .grid{
+      display:grid;
+      gap:30px;
+    }
 
-        /* --- STATS --- */
-        .stats-bar {
-            background: var(--bg-card);
-            padding: 3rem 0;
-            border-top: var(--border-glow);
-            border-bottom: var(--border-glow);
-        }
+    .courses-grid{
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    }
 
-        .stats-container {
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-        }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:25px;
+      border-radius:18px;
+      transition:0.4s;
+      box-shadow:var(--shadow);
+    }
 
-        .stat-item h2 { font-size: 3rem; color: var(--accent); }
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:var(--primary);
+    }
 
-        /* --- FORMS & AUTH --- */
-        .auth-container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 3rem;
-            border: var(--border-glow);
-        }
+    .card i{
+      font-size:2rem;
+      margin-bottom:20px;
+      color:var(--primary);
+    }
 
-        .form-group { margin-bottom: 1.5rem; }
-        .form-group label { display: block; margin-bottom: 0.5rem; font-family: 'JetBrains Mono'; }
-        
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            background: #0b0b1a;
-            border: 1px solid #333;
-            color: white;
-            font-family: inherit;
-        }
+    .card h3{
+      margin-bottom:15px;
+    }
 
-        input:focus { outline: none; border-color: var(--primary); }
+    .card p{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
 
-        /* --- FAQ --- */
-        .accordion-item {
-            margin-bottom: 1rem;
-            border: var(--border-glow);
-        }
+    /* ABOUT */
 
-        .accordion-header {
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            background: var(--bg-card);
-        }
+    .about-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
 
-        .accordion-content {
-            padding: 0 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            background: rgba(255,255,255,0.02);
-        }
+    .about-content ul{
+      margin-top:20px;
+      list-style:none;
+    }
 
-        /* --- FOOTER --- */
-        footer {
-            padding: 2rem 0;
-            border-top: var(--border-glow);
-            font-size: 0.8rem;
-        }
+    .about-content li{
+      margin-bottom:12px;
+      color:var(--muted);
+    }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .about-content li i{
+      color:var(--primary);
+      margin-right:10px;
+    }
 
-        .social-links a {
-            color: var(--text-main);
-            margin-left: 1.5rem;
-            font-size: 1.2rem;
-            transition: var(--transition);
-        }
+    /* STATS */
 
-        .social-links a:hover { color: var(--primary); }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
 
-        /* --- BACK TO TOP --- */
-        #backToTop {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--accent);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 99;
-        }
+    .stat-box{
+      background:var(--card);
+      padding:35px;
+      border-radius:18px;
+      text-align:center;
+      border:1px solid var(--border);
+    }
 
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .hamburger { display: block; }
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                right: -100%;
-                flex-direction: column;
-                background: var(--bg-deep);
-                width: 100%;
-                padding: 2rem;
-                transition: 0.5s;
-                border-bottom: var(--border-glow);
-            }
-            .nav-links.active { right: 0; }
-            .split-section, .split-section:nth-child(even) { flex-direction: column; }
-            .hero h1 { font-size: 2.5rem; }
-        }
-    </style>
+    .stat-box h3{
+      color:var(--primary);
+      font-size:2.5rem;
+    }
+
+    /* PRICING */
+
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .price-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:40px 30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .price-card:hover{
+      transform:scale(1.03);
+      border-color:var(--accent);
+    }
+
+    .price{
+      font-size:3rem;
+      color:var(--primary);
+      margin:20px 0;
+    }
+
+    .price-card ul{
+      list-style:none;
+      margin:25px 0;
+    }
+
+    .price-card li{
+      margin-bottom:12px;
+      color:var(--muted);
+    }
+
+    /* FAQ */
+
+    .faq-item{
+      background:var(--card);
+      margin-bottom:18px;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+
+    .faq-question{
+      padding:20px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .faq-answer{
+      max-height:0;
+      overflow:hidden;
+      transition:0.4s;
+      padding:0 20px;
+      color:var(--muted);
+    }
+
+    .faq-item.active .faq-answer{
+      max-height:200px;
+      padding:0 20px 20px;
+    }
+
+    /* FORMS */
+
+    form{
+      display:grid;
+      gap:18px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:15px;
+      background:transparent;
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:10px;
+      font-family:inherit;
+    }
+
+    textarea{
+      min-height:140px;
+      resize:none;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    /* LOGIN */
+
+    .login-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    /* MAP */
+
+    iframe{
+      width:100%;
+      height:350px;
+      border:none;
+      border-radius:18px;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter{
+      text-align:center;
+      background:linear-gradient(135deg,var(--card),#111122);
+      border-radius:24px;
+      border:1px solid var(--border);
+      padding:60px 30px;
+    }
+
+    .newsletter form{
+      display:flex;
+      max-width:700px;
+      margin:25px auto 0;
+      gap:15px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:30px 8%;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+      align-items:center;
+    }
+
+    .socials{
+      display:flex;
+      gap:18px;
+    }
+
+    .socials a{
+      color:var(--primary);
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      color:var(--accent);
+    }
+
+    /* BACK TO TOP */
+
+    .top-btn{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:var(--primary);
+      color:#000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      opacity:0;
+      visibility:hidden;
+      transition:0.4s;
+      z-index:999;
+    }
+
+    .top-btn.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    /* ANIMATIONS */
+
+    .fade-in{
+      opacity:0;
+      transform:translateY(40px);
+      transition:1s ease;
+    }
+
+    .fade-in.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .about-wrapper,
+      .form-grid,
+      .login-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .hamburger{
+        display:block;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        flex-direction:column;
+        background:var(--card);
+        width:260px;
+        padding:30px;
+        transition:0.4s;
+        border-left:1px solid var(--border);
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .newsletter form{
+        flex-direction:column;
+      }
+
+      .hero h1{
+        font-size:2.4rem;
+      }
+
+      .btn-outline{
+        margin-left:0;
+        margin-top:15px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <!-- NAVIGATION -->
+  <!-- HEADER -->
+  <header>
     <nav>
-        <div class="container nav-content">
-            <a href="#" class="logo">VENDOR<span>TECH</span></a>
-            
-            <ul class="nav-links">
-                <li><a href="#home">HOME</a></li>
-                <li><a href="#courses">COURSES</a></li>
-                <li><a href="#projects">PROJECTS</a></li>
-                <li><a href="#about">ABOUT</a></li>
-                <li><a href="#pricing">PRICING</a></li>
-                <li><a href="#contact">CONTACT</a></li>
-                <li><a href="#auth" class="btn btn-primary" style="padding: 8px 20px;">LOGIN</a></li>
-            </ul>
+      <div class="logo">VENDOR TECH | HUB</div>
 
-            <div class="nav-tools">
-                <button class="theme-toggle" id="themeBtn"><i class="fas fa-moon"></i></button>
-                <button class="hamburger"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Course</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#login">Login/Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <i class="fas fa-moon toggle-btn"></i>
+        <i class="fas fa-bars hamburger"></i>
+      </div>
     </nav>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content reveal">
-                <h1 class="mono">Build the <span class="glitch-text">Future</span> of IoT</h1>
-                <p>The ultimate hub for Embedded Systems, Arduino architecture, and Industrial IoT projects. Access premium courses and hardware blueprints.</p>
-                <div class="hero-btns">
-                    <a href="#courses" class="btn btn-primary">EXPLORE COURSES</a>
-                    <a href="#projects" class="btn" style="color: var(--primary); border: 1px solid var(--primary); margin-left: 1rem;">VIEW PROJECTS</a>
-                </div>
-            </div>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content fade-in">
+      <h1>Embedded Systems & IoT <span>Innovation Hub</span></h1>
+
+      <p>
+        Access professional embedded systems courses, download industrial IoT projects,
+        explore hardware documentation, and connect with a growing community of developers and engineers.
+      </p>
+
+      <a href="#courses" class="btn">Explore Courses</a>
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="container">
+
+      <div class="section-title fade-in">
+        <h2>Featured Courses</h2>
+        <p>Industry-focused learning for future embedded engineers.</p>
+      </div>
+
+      <div class="grid courses-grid">
+
+        <div class="card fade-in">
+          <i class="fas fa-microchip"></i>
+          <h3>Embedded C Programming</h3>
+          <p>
+            Learn memory handling, microcontroller programming, debugging,
+            and hardware interfacing techniques.
+          </p>
+          <a href="#" class="btn">Enroll</a>
         </div>
-    </section>
 
-    <!-- STATS -->
-    <section class="stats-bar">
-        <div class="container stats-container">
-            <div class="stat-item">
-                <h2 class="counter" data-target="1500">0</h2>
-                <p class="mono">ENGINEERS TRAINED</p>
-            </div>
-            <div class="stat-item">
-                <h2 class="counter" data-target="85">0</h2>
-                <p class="mono">IOT PROJECTS DONE</p>
-            </div>
-            <div class="stat-item">
-                <h2 class="counter" data-target="12">0</h2>
-                <p class="mono">COUNTRIES REACHED</p>
-            </div>
+        <div class="card fade-in">
+          <i class="fas fa-wifi"></i>
+          <h3>IoT System Design</h3>
+          <p>
+            Build connected smart systems using ESP32, MQTT,
+            cloud dashboards, and sensor integration.
+          </p>
+          <a href="#" class="btn">Enroll</a>
         </div>
-    </section>
 
-    <!-- ABOUT SECTION (Alternating) -->
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="split-section reveal">
-                <div class="split-content">
-                    <h2 class="mono">Advanced Hardware Solutions</h2>
-                    <p>At Vendor Tech Hub, we specialize in high-end Embedded Systems and IoT architecture. From automated greenhouse systems using ESP32 to complex industrial PLC integration, we provide the blueprints and the knowledge.</p>
-                    <br>
-                    <p>Our mission is to bridge the gap between abstract code and physical hardware through rigorous project-based learning.</p>
-                </div>
-                <div class="split-image">
-                    <img src="https://picsum.photos/id/180/600/400" alt="Hardware Engineering">
-                </div>
-            </div>
+        <div class="card fade-in">
+          <i class="fas fa-robot"></i>
+          <h3>Automation & Robotics</h3>
+          <p>
+            Design automation systems using Arduino, PLC concepts,
+            motors, sensors, and industrial logic.
+          </p>
+          <a href="#" class="btn">Enroll</a>
         </div>
-    </section>
 
-    <!-- COURSES SECTION -->
-    <section id="courses" class="section-padding" style="background: rgba(0,0,0,0.2);">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Premium Curriculum</h2>
-                <p>Master the stack from register-level C to Cloud Dashboards.</p>
-            </div>
-            <div class="grid">
-                <div class="card reveal">
-                    <img src="https://picsum.photos/id/201/400/250" alt="Arduino">
-                    <h3 class="mono">Arduino Pro Mastery</h3>
-                    <p>Go beyond digitalWrite. Learn UART, I2C, and SPI communication protocols in-depth.</p>
-                    <br>
-                    <a href="#" class="btn btn-primary">ENROLL NOW</a>
-                </div>
-                <div class="card reveal">
-                    <img src="https://picsum.photos/id/160/400/250" alt="ESP32">
-                    <h3 class="mono">ESP32 & IoT Cloud</h3>
-                    <p>Connect your hardware to the world. MQTT, HTTP, and real-time dashboard integration.</p>
-                    <br>
-                    <a href="#" class="btn btn-primary">ENROLL NOW</a>
-                </div>
-                <div class="card reveal">
-                    <img src="https://picsum.photos/id/1/400/250" alt="PCB">
-                    <h3 class="mono">Industrial PCB Design</h3>
-                    <p>From breadboard to factory-ready PCB layouts using professional EDA tools.</p>
-                    <br>
-                    <a href="#" class="btn btn-primary">ENROLL NOW</a>
-                </div>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-title fade-in">
+        <h2>Industrial Projects</h2>
+        <p>Download real-world projects with complete requirements.</p>
+      </div>
+
+      <div class="grid courses-grid">
+
+        <div class="card fade-in">
+          <img src="https://picsum.photos/600/400?1" alt="IoT project">
+          <h3>Smart Home Automation</h3>
+          <p>
+            ESP32-based home automation with remote monitoring,
+            mobile control, and sensor feedback.
+          </p>
         </div>
-    </section>
 
-    <!-- PRICING -->
-    <section id="pricing" class="section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Access Tiers</h2>
-            </div>
-            <div class="grid">
-                <div class="card reveal" style="text-align: center;">
-                    <h4 class="mono">STARTER</h4>
-                    <h2 style="margin: 1rem 0;">$0 <small style="font-size: 1rem;">/mo</small></h2>
-                    <ul style="list-style: none; margin-bottom: 2rem; color: var(--text-dim);">
-                        <li>Public Project Docs</li>
-                        <li>Community Forum</li>
-                        <li>Basic Library Access</li>
-                    </ul>
-                    <a href="#" class="btn" style="border: 1px solid var(--primary); width: 100%;">JOIN FREE</a>
-                </div>
-                <div class="card reveal" style="text-align: center; border-color: var(--accent);">
-                    <h4 class="mono" style="color: var(--accent);">PRO HUB</h4>
-                    <h2 style="margin: 1rem 0;">$29 <small style="font-size: 1rem;">/mo</small></h2>
-                    <ul style="list-style: none; margin-bottom: 2rem; color: var(--text-dim);">
-                        <li>All Course Access</li>
-                        <li>Source Code Downloads</li>
-                        <li>Direct Mentor Support</li>
-                    </ul>
-                    <a href="#" class="btn btn-primary" style="width: 100%; background: var(--accent);">GO PRO</a>
-                </div>
-            </div>
+        <div class="card fade-in">
+          <img src="https://picsum.photos/600/400?2" alt="RFID project">
+          <h3>RFID Security System</h3>
+          <p>
+            Secure RFID access system using servo motors,
+            keypad authentication, and LCD integration.
+          </p>
         </div>
-    </section>
 
-    <!-- FAQ SECTION -->
-    <section class="section-padding">
-        <div class="container">
-            <h2 class="section-header mono">Knowledge Base (FAQ)</h2>
-            <div class="reveal">
-                <div class="accordion-item">
-                    <div class="accordion-header mono">HOW DO I ACCESS THE PROJECT FILES? <i class="fas fa-plus"></i></div>
-                    <div class="accordion-content">
-                        <p style="padding: 1rem;">Once you create an account and log in, every "Project" page will have a "Download Assets" button containing schematics, BOM, and firmware.</p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <div class="accordion-header mono">DO YOU PROVIDE HARDWARE KITS? <i class="fas fa-plus"></i></div>
-                    <div class="accordion-content">
-                        <p style="padding: 1rem;">Yes! We ship pre-bundled hardware kits for all our core courses to anywhere in Rwanda and East Africa.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="card fade-in">
+          <img src="https://picsum.photos/600/400?3" alt="Robot project">
+          <h3>Autonomous Robot Platform</h3>
+          <p>
+            Obstacle detection robot with ultrasonic sensors,
+            motor drivers, and autonomous navigation logic.
+          </p>
         </div>
-    </section>
 
-    <!-- AUTH SECTION -->
-    <section id="auth" class="section-padding" style="background: #05050a;">
-        <div class="container">
-            <div class="auth-container reveal">
-                <h2 class="mono" style="text-align: center; margin-bottom: 2rem;">Terminal Login</h2>
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label>USER_ID</label>
-                        <input type="email" placeholder="Enter email" required>
-                    </div>
-                    <div class="form-group">
-                        <label>ACCESS_KEY</label>
-                        <input type="password" placeholder="••••••••" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">INITIALIZE SESSION</button>
-                </form>
-                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem;">
-                    Don't have an account? <a href="#" style="color: var(--accent);">Create Identity</a>
-                </p>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section>
+    <div class="container">
+      <div class="stats">
+
+        <div class="stat-box fade-in">
+          <h3 class="counter" data-target="250">0</h3>
+          <p>Students Trained</p>
         </div>
-    </section>
 
-    <!-- CONTACT & MAP -->
-    <section id="contact" class="section-padding">
-        <div class="container">
-            <div class="grid">
-                <div class="reveal">
-                    <h2 class="mono">TRANSMIT MESSAGE</h2>
-                    <form id="contactForm" style="margin-top: 2rem;">
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea rows="5" placeholder="Inquiry Details..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">SEND SIGNAL</button>
-                    </form>
-                </div>
-                <div class="reveal">
-                    <h2 class="mono">LOCALIZATION</h2>
-                    <div style="margin-top: 2rem; border: var(--border-glow); height: 300px;">
-                        <!-- Google Maps Embed -->
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127606.31388653916!2d30.013233156903273!3d-1.950115201201732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca429ed8179f7%3A0x8374aa271418ef01!2sKigali!5e0!3m2!1sen!2srw!4v1715264000000!5m2!1sen!2srw" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-                    </div>
-                    <p style="margin-top: 1rem;" class="mono"><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> Kigali, Rwanda | Sector IT Hub</p>
-                </div>
-            </div>
+        <div class="stat-box fade-in">
+          <h3 class="counter" data-target="85">0</h3>
+          <p>IoT Projects</p>
         </div>
-    </section>
 
-    <!-- NEWSLETTER -->
-    <section class="section-padding" style="border-top: var(--border-glow); background: rgba(255, 0, 170, 0.05);">
-        <div class="container" style="text-align: center;">
-            <h3 class="mono">SUBSCRIBE TO TECH_UPDATE</h3>
-            <form style="max-width: 500px; margin: 2rem auto; display: flex; gap: 0;">
-                <input type="email" placeholder="dev@example.com" style="flex: 1;">
-                <button class="btn btn-primary" style="clip-path: none;">JOIN</button>
-            </form>
+        <div class="stat-box fade-in">
+          <h3 class="counter" data-target="40">0</h3>
+          <p>Industry Partners</p>
         </div>
-    </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container footer-content">
-            <p class="mono">&copy; 2026 VENDOR TECH HUB. ALL SYSTEMS OPERATIONAL.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-github"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-            </div>
+        <div class="stat-box fade-in">
+          <h3 class="counter" data-target="98">0</h3>
+          <p>Success Rate %</p>
         </div>
-    </footer>
 
-    <!-- BACK TO TOP -->
-    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        // --- MOBILE MENU ---
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.querySelector('i').classList.toggle('fa-bars');
-            hamburger.querySelector('i').classList.toggle('fa-times');
-        });
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
 
-        // Close menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+      <div class="about-wrapper">
 
-        // --- DARK/LIGHT MODE ---
-        const themeBtn = document.getElementById('themeBtn');
-        const body = document.body;
+        <div class="fade-in">
+          <img src="https://picsum.photos/700/500?tech" alt="About Vendor Tech">
+        </div>
 
-        themeBtn.addEventListener('click', () => {
-            if (body.getAttribute('data-theme') === 'light') {
-                body.removeAttribute('data-theme');
-                themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-            } else {
-                body.setAttribute('data-theme', 'light');
-                themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-            }
-        });
+        <div class="about-content fade-in">
+          <div class="section-title" style="text-align:left;">
+            <h2>About Us</h2>
+          </div>
 
-        // --- SCROLL ANIMATIONS (Intersection Observer) ---
-        const observerOptions = { threshold: 0.1 };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
+          <p>
+            VENDOR TECH | HUB is a technology-focused company specializing in embedded systems,
+            IoT solutions, engineering education, and industrial innovation.
+          </p>
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Embedded systems project development</li>
+            <li><i class="fas fa-check-circle"></i> Downloadable project documentation</li>
+            <li><i class="fas fa-check-circle"></i> Professional technical training</li>
+            <li><i class="fas fa-check-circle"></i> Hardware and software consultation</li>
+          </ul>
 
-        // --- STATS COUNTER ---
-        const counters = document.querySelectorAll('.counter');
-        const countObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    const target = +entry.target.getAttribute('data-target');
-                    const count = +entry.target.innerText;
-                    const speed = 200;
-                    const inc = target / speed;
+        </div>
 
-                    const updateCount = () => {
-                        const current = +entry.target.innerText;
-                        if(current < target) {
-                            entry.target.innerText = Math.ceil(current + inc);
-                            setTimeout(updateCount, 1);
-                        } else {
-                            entry.target.innerText = target + "+";
-                        }
-                    }
-                    updateCount();
-                }
-            });
-        }, {threshold: 1.0});
+      </div>
+    </div>
+  </section>
 
-        counters.forEach(c => countObserver.observe(c));
+  <!-- PRICING -->
+  <section>
+    <div class="container">
 
-        // --- FAQ ACCORDION ---
-        document.querySelectorAll('.accordion-header').forEach(header => {
-            header.addEventListener('click', () => {
-                const content = header.nextElementSibling;
-                const icon = header.querySelector('i');
-                
-                if (content.style.maxHeight) {
-                    content.style.maxHeight = null;
-                    icon.className = 'fas fa-plus';
-                } else {
-                    document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
-                    document.querySelectorAll('.accordion-header i').forEach(i => i.className = 'fas fa-plus');
-                    content.style.maxHeight = content.scrollHeight + "px";
-                    icon.className = 'fas fa-minus';
-                }
-            });
-        });
+      <div class="section-title fade-in">
+        <h2>Pricing Plans</h2>
+        <p>Flexible plans for students and developers.</p>
+      </div>
 
-        // --- BACK TO TOP & NAV SCROLL ---
-        const btt = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                btt.style.display = "flex";
-            } else {
-                btt.style.display = "none";
-            }
-        });
+      <div class="pricing-grid">
 
-        btt.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        <div class="price-card fade-in">
+          <h3>Starter</h3>
+          <div class="price">$19</div>
+          <ul>
+            <li>3 Basic Courses</li>
+            <li>Project Downloads</li>
+            <li>Email Support</li>
+          </ul>
+          <a href="#" class="btn">Choose Plan</a>
+        </div>
 
-        // --- FORM VALIDATION ---
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert("Signal transmitted successfully. Our engineers will respond shortly.");
-            e.target.reset();
-        });
-    </script>
+        <div class="price-card fade-in">
+          <h3>Professional</h3>
+          <div class="price">$49</div>
+          <ul>
+            <li>All Courses Access</li>
+            <li>Advanced Projects</li>
+            <li>Live Mentorship</li>
+          </ul>
+          <a href="#" class="btn">Choose Plan</a>
+        </div>
+
+        <div class="price-card fade-in">
+          <h3>Enterprise</h3>
+          <div class="price">$99</div>
+          <ul>
+            <li>Custom Training</li>
+            <li>Private Consultation</li>
+            <li>Priority Support</li>
+          </ul>
+          <a href="#" class="btn">Choose Plan</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+
+      <div class="section-title fade-in">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>Do I need hardware experience before joining?</span>
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            No. Beginner-friendly courses are available with guided practical sessions.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>Can I download project source code?</span>
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Yes. Registered users can access complete project files and documentation.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>Do you provide certificates?</span>
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Yes. Completion certificates are available for all premium courses.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <div class="container">
+
+      <div class="section-title fade-in">
+        <h2>Login / Register</h2>
+      </div>
+
+      <div class="login-wrapper">
+
+        <div class="card fade-in">
+          <h3 style="margin-bottom:20px;">Login</h3>
+
+          <form>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Password" required>
+            <button class="btn">Login</button>
+          </form>
+        </div>
+
+        <div class="card fade-in">
+          <h3 style="margin-bottom:20px;">Create Account</h3>
+
+          <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Password" required>
+            <button class="btn">Register</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-title fade-in">
+        <h2>Contact Us</h2>
+        <p>Reach out for projects, training, and collaboration.</p>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="fade-in">
+          <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+          </form>
+        </div>
+
+        <div class="fade-in">
+          <iframe
+            src="https://maps.google.com/maps?q=Kigali&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section>
+    <div class="container">
+
+      <div class="newsletter fade-in">
+
+        <h2>Subscribe to Our Newsletter</h2>
+
+        <p>
+          Get updates on new embedded systems courses, IoT projects,
+          and industrial technology innovations.
+        </p>
+
+        <form>
+          <input type="email" placeholder="Enter your email" required>
+          <button class="btn">Subscribe</button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2026 VENDOR TECH | HUB — All Rights Reserved
+    </p>
+
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <div class="top-btn">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+
+    // MOBILE MENU
+
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // DARK/LIGHT MODE
+
+    const toggleBtn = document.querySelector('.toggle-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+
+      if(document.body.classList.contains('light-mode')){
+        toggleBtn.classList.replace('fa-moon','fa-sun');
+      }else{
+        toggleBtn.classList.replace('fa-sun','fa-moon');
+      }
+    });
+
+    // FAQ ACCORDION
+
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // SCROLL ANIMATION
+
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+      });
+    }, {threshold:0.2});
+
+    fadeElements.forEach(el=>{
+      observer.observe(el);
+    });
+
+    // BACK TO TOP
+
+    const topBtn = document.querySelector('.top-btn');
+
+    window.addEventListener('scroll', () => {
+
+      if(window.scrollY > 500){
+        topBtn.classList.add('show');
+      }else{
+        topBtn.classList.remove('show');
+      }
+
+    });
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top:0,
+        behavior:'smooth'
+      });
+    });
+
+    // COUNTER
+
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter => {
+
+      const updateCounter = () => {
+
+        const target = +counter.getAttribute('data-target');
+        const current = +counter.innerText;
+
+        const increment = target / 100;
+
+        if(current < target){
+          counter.innerText = `${Math.ceil(current + increment)}`;
+          setTimeout(updateCounter, 20);
+        }else{
+          counter.innerText = target;
+        }
+      };
+
+      updateCounter();
+
+    });
+
+    // CONTACT FORM VALIDATION
+
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(e){
+
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(name.length < 3){
+        alert('Please enter a valid name.');
+        return;
+      }
+
+      if(!email.includes('@')){
+        alert('Please enter a valid email.');
+        return;
+      }
+
+      if(message.length < 10){
+        alert('Message is too short.');
+        return;
+      }
+
+      alert('Message sent successfully!');
+      contactForm.reset();
+
+    });
+
+  </script>
+
 </body>
 </html>
